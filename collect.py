@@ -621,6 +621,58 @@ def keep(row):
     return False, "무관한 자리"
 
 
+# ── 고용형태 이름표 ─────────────────────────────────────
+# 정규직·무기직·계약직·인턴·대체인력을 색으로 갈라 보여 준다(2026-10-01).
+# 한 공고에서 여러 형태를 같이 뽑으면 이름표가 여러 개 붙는다.
+#   (표시, CSS 이름) — 이 순서대로 놓인다.
+HIRE_ORDER = [("정규직", "reg"), ("무기직", "muki"), ("채용형 인턴", "intern"),
+              ("체험형 인턴", "exp"), ("인턴", "exp"), ("계약직", "temp"),
+              ("시간제", "part"), ("대체인력", "sub")]
+HIRE_CSS = dict(HIRE_ORDER)
+
+
+def hire_kinds(row):
+    """이 공고의 고용형태 이름표들. ['정규직', '무기직', '대체인력'] 꼴.
+
+    잡알리오는 '정규직,무기계약직,비정규직' 처럼 붙여 주고 대체인력은 따로 표시해 준다.
+    복지넷은 '계약직'·'정규직'·'파트타임' 한 낱말만 주고 대체인력 표시가 없어,
+    제목에 '대체'가 있으면 대체인력으로 본다.
+    """
+    나온것 = []
+    for t in re.split(r"[,/;·]", row.get("고용형태") or ""):
+        t = t.strip()
+        if not t:
+            continue
+        if "무기" in t or "공무직" in t:        # '무기계약직'을 계약직보다 먼저 본다
+            이름 = "무기직"
+        elif "비정규" in t or "계약" in t or "기간제" in t:
+            이름 = "계약직"
+        elif "정규" in t:
+            이름 = "정규직"
+        elif "채용형" in t:
+            이름 = "채용형 인턴"
+        elif "체험형" in t:
+            이름 = "체험형 인턴"
+        elif "인턴" in t:
+            이름 = "인턴"
+        elif "파트" in t or "시간제" in t or "단시간" in t:
+            이름 = "시간제"
+        else:
+            이름 = t
+        나온것.append(이름)
+    if row.get("대체인력") == "예" or "대체" in (row.get("제목") or ""):
+        나온것.append("대체인력")
+    순서 = [k for k, _ in HIRE_ORDER]
+    나온것 = list(dict.fromkeys(나온것))
+    return sorted(나온것, key=lambda k: 순서.index(k) if k in 순서 else 99)
+
+
+def hire_html(row):
+    return "".join("<span class='hk hk-%s'>%s</span>"
+                   % (HIRE_CSS.get(k, "etc"), html.escape(k))
+                   for k in row.get("_hire", []))
+
+
 def zone_of(row):
     """노원에서 얼마나 가까운가. (순위, 이름표) — 목록을 정렬하는 데만 쓴다."""
     where = (row.get("근무지") or "") + " " + (row.get("기관명") or "")
@@ -664,6 +716,7 @@ def normalize(row):
     row["_lic"] = found
     row["_zone"], row["_zonelabel"] = zone_of(row)
     row["_regions"] = regions_of(row)
+    row["_hire"] = hire_kinds(row)
     return row
 
 
@@ -747,7 +800,8 @@ def write_xlsx(rows, path, today, title="공고"):
         ws.append([
             " · ".join(r["_tags"]),
             "⭐" if r["_star"] else ("○" if r["_lic"] else ""),
-            r.get("기관명", ""), r.get("제목", ""), r.get("고용형태", ""),
+            r.get("기관명", ""), r.get("제목", ""),
+            " · ".join(r.get("_hire", [])) or r.get("고용형태", ""),
             r.get("근무지", ""), r.get("학력", ""), r.get("인원", ""),
             r.get("접수시작", ""), r.get("접수마감", ""),
             ("마감" if n is not None and n < 0 else
@@ -829,6 +883,19 @@ table.sum tr.gone td.st{text-decoration:none;color:#6b7280;font-weight:700}
 .zone.z2{background:#e0e7ff;color:#3730a3}
 .zone.z3{background:#f3f4f6;color:#6b7280}
 .zone.z4{background:#ffedd5;color:#9a3412}
+.hk{display:inline-block;border-radius:5px;padding:1px 7px;font-size:11.5px;font-weight:700;
+ margin:1px 4px 1px 0;white-space:nowrap;border:1px solid transparent}
+.hk-reg{background:#166534;color:#fff}
+.hk-muki{background:#1d4ed8;color:#fff}
+.hk-intern{background:#ccfbf1;color:#115e59;border-color:#5eead4}
+.hk-exp{background:#f3e8ff;color:#6b21a8;border-color:#d8b4fe}
+.hk-temp{background:#f3f4f6;color:#374151;border-color:#9ca3af}
+.hk-part{background:#fff;color:#374151;border-color:#9ca3af}
+.hk-sub{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.hk-etc{background:#fff;color:#374151;border-color:#d1d5db}
+.hkm{display:none;margin-top:3px}
+.card td{overflow-wrap:anywhere}
+.hklegend{font-size:12.5px;color:#374151;margin:0 0 14px;line-height:1.9}
 .regionbox{border:1px solid #d1d5db;border-radius:10px;padding:11px 13px;margin:0 0 16px;
  background:#fafafa}
 .rhead{font-size:13.5px;margin-bottom:8px}
@@ -861,6 +928,7 @@ table.sum tr.gone td.st{text-decoration:none;color:#6b7280;font-weight:700}
  table.sum th:nth-child(6),table.sum td:nth-child(6){display:none}
  table.sum td:nth-child(2){min-width:5.2em}
  table.sum th:nth-child(7),table.sum td:nth-child(7){white-space:nowrap;font-size:11.5px}
+ .hkm{display:block}
  .card h2{font-size:14.5px}
  td.k{width:4.6em}}
 @media print{body{margin:0;font-size:11pt}.bar,.noprint,.tabs{display:none!important}
@@ -978,6 +1046,7 @@ def _cards(parts, rows, today, new_ids):
             tags += "<span class='tag lic'>%s%s</span>" % (
                 "⭐ " if r["_star"] else "", esc(" · ".join(r["_lic"][:3])))
         newtag = "<span class='newtag'>NEW</span>" if r["_id"] in new_ids else ""
+        tags = hire_html(r) + tags
         parts.append(
             "<div class='card%s' id='%s' data-dl='%s' data-rk='%s'><h2>%d. %s — %s%s</h2>"
             "<span class='src'>%s</span>%s %s<table>"
@@ -994,8 +1063,10 @@ def _cards(parts, rows, today, new_ids):
         for k in ("고용형태", "경력", "학력", "인원", "접수시작", "접수마감"):
             if r.get(k):
                 parts.append("<tr><td class='k'>%s</td><td>%s</td></tr>" % (esc(k), esc(r[k])))
-        if r.get("대체인력") == "예":
-            parts.append("<tr><td class='k'>비고</td><td class='d'>대체인력(육아휴직 등) 채용</td></tr>")
+        if "대체인력" in r.get("_hire", []):
+            parts.append("<tr><td class='k'>비고</td><td class='d'>대체인력(육아휴직 등) 채용"
+                         "%s</td></tr>" % (" — 여러 형태를 같이 뽑는 공고라 일부 자리만 해당할 수 있습니다"
+                                           if len(r["_hire"]) > 2 else ""))
         for k in ("자격", "우대"):
             if r.get(k):
                 parts.append("<tr><td class='k'>%s</td><td>%s</td></tr>"
@@ -1017,17 +1088,19 @@ def _table(parts, rows, today, new_ids):
         cls = " class='urgent'" if urgent else (" class='star'" if r["_star"] else "")
         parts.append(
             "<tr%s data-dl='%s' data-rk='%s'><td>%d</td><td><a href='#%s'>%s</a></td>"
-            "<td>%s%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td>"
+            "<td>%s%s<div class='hkm'>%s</div></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td>"
             "<td class='st'>%s</td></tr>"
             % (cls, esc(r.get("접수마감", "")), esc(region_keys(r)),
                r["_no"], r["_hid"], esc(r.get("기관명")),
                esc(r.get("제목"))[:60],
                "<span class='newtag'>NEW</span>" if r["_id"] in new_ids else "",
+               hire_html(r),
                "<span class='zone z%d'>%s</span> %s" % (
                    r.get("_zone", 3), esc(r.get("_zonelabel", "")),
                    esc(r.get("근무지", ""))[:18]),
                "⭐" if r["_star"] else ("○" if r["_lic"] else ""),
-               esc(r.get("고용형태")), esc(r.get("접수마감")), esc(label)))
+               hire_html(r) or esc(r.get("고용형태")),
+               esc(r.get("접수마감")), esc(label)))
     parts.append("</table>")
 
 
@@ -1199,6 +1272,16 @@ def write_page(path, rows, today, updated, new_ids, mode, downloads=None, stats=
     parts.append("".join(bar))
 
     parts.append(region_panel(rows))
+    parts.append(
+        "<div class='hklegend'><b>고용형태</b> &nbsp;"
+        "<span class='hk hk-reg'>정규직</span>"
+        "<span class='hk hk-muki'>무기직</span>정년까지 일하는 무기계약·공무직 &nbsp;"
+        "<span class='hk hk-temp'>계약직</span>기간제 등 기간이 정해진 자리 &nbsp;"
+        "<span class='hk hk-sub'>대체인력</span>육아휴직 등 빈자리를 그 기간만 채움 &nbsp;"
+        "<span class='hk hk-exp'>체험형 인턴</span>"
+        "<span class='hk hk-intern'>채용형 인턴</span>"
+        "<br>이름표가 여러 개면 한 공고에서 여러 형태를 같이 뽑는 것입니다. "
+        "어느 자리가 어떤 형태인지는 원문 공고에서 확인하세요.</div>")
 
     if not rows:
         parts.append("<div class='none'>해당하는 공고가 없습니다.</div>")
