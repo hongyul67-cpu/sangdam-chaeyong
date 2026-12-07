@@ -108,12 +108,12 @@ table.sum tr.gone td.st{text-decoration:none;color:#6b7280;font-weight:700}
  .warn{border:2px solid #000;background:#fff;color:#000}
  h3{break-after:avoid}a{color:#000;text-decoration:none}}</style>
 <h1>새로 올라온 공고 (2026-12-07)</h1>
-<div class='sub'>이번에 <b>새로 확인된 공고 1건</b>입니다. (⭐ 청소년상담사 관련 0건)</div>
-<div class='stamp'>🕒 마지막 갱신 2026-12-07 13:39 (한국시간)</div>
+<div class='sub'>이번에 <b>새로 확인된 공고 13건</b>입니다. (⭐ 청소년상담사 관련 0건)</div>
+<div class='stamp'>🕒 마지막 갱신 2026-12-07 14:01 (한국시간)</div>
 <div class='warn'><b>⚠️ 지원하기 전에 반드시 원문 공고를 확인하세요.</b><br>이 표는 잡알리오·복지넷의 공고 요약을 자동으로 모아 정리한 것입니다. <b>자격요건·마감일·근무조건이 실제 공고와 다를 수 있고, 공고가 중간에 바뀌거나 취소되기도 합니다.</b> 각 공고의 <b>‘지원’ 링크</b>를 눌러 직접 확인하세요.<br><b>‘자격’ 칸의 ⭐ 는 공고 글자에 ‘청소년상담사’가 들어 있다는 표시일 뿐</b>이며, 필수 자격인지 우대 사항인지는 원문에서 확인해야 합니다.</div>
 <div class='bar'><button onclick='share()'>🔗 이 화면 링크 보내기</button><button class='ghost' onclick='window.print()'>🖨 인쇄 / PDF로 저장</button><a class='btnlink' href='files/2026-12-07/상담행정공고_2026-12-07.xlsx' download>⬇ 이번 회차 엑셀</a><a class='btnlink' href='archive.html'>📁 지난 회차 보기</a><a class='btnlink' href='index.html'>🏠 지금 지원 가능한 공고</a></div>
-<div class='regionbox noprint'><div class='rhead'><b>📍 지역 고르기</b><span class='rhint'>보고 싶은 지역만 켜 두세요. 다음에 열어도 그대로입니다.</span></div><div class='rquick'><button type='button' onclick="pick('near')">노원 인근</button><button type='button' onclick="pick('서울')">서울 전체</button><button type='button' onclick="pick('경기')">경기 전체</button><button type='button' onclick="pick('대전')">대전 전체</button><button type='button' onclick="pick('all')">모두</button><button type='button' class='off' onclick="pick('none')">모두 끄기</button></div><div class='rrow'><span class='rsido'>서울</span><div class='rchips'><label class='rchip'><input type='checkbox' value='서울/-' checked onchange='applyRegions(true)'>(구 미정) <i>1</i></label></div></div><div class='rsum' id='rsum'></div></div><script>
-var NEAR = [];
+<div class='regionbox noprint'><div class='rhead'><b>📍 지역 고르기</b><span class='rhint'>보고 싶은 지역만 켜 두세요. 다음에 열어도 그대로입니다.</span></div><div class='rquick'><button type='button' onclick="pick('near')">노원 인근</button><button type='button' onclick="pick('서울')">서울 전체</button><button type='button' onclick="pick('경기')">경기 전체</button><button type='button' onclick="pick('대전')">대전 전체</button><button type='button' onclick="pick('all')">모두</button><button type='button' class='off' onclick="pick('none')">모두 끄기</button></div><div class='rrow'><span class='rsido'>서울</span><div class='rchips'><label class='rchip near'><input type='checkbox' value='서울/강북구' checked onchange='applyRegions(true)'>강북구 <i>1</i></label><label class='rchip'><input type='checkbox' value='서울/구로구' onchange='applyRegions(true)'>구로구 <i>1</i></label><label class='rchip'><input type='checkbox' value='서울/신도림놀구' onchange='applyRegions(true)'>신도림놀구 <i>1</i></label></div></div><div class='rrow'><span class='rsido'>경기</span><div class='rchips'><label class='rchip'><input type='checkbox' value='경기/화성시' onchange='applyRegions(true)'>화성시 <i>3</i></label><label class='rchip near'><input type='checkbox' value='경기/남양주시' checked onchange='applyRegions(true)'>남양주시 <i>1</i></label><label class='rchip'><input type='checkbox' value='경기/용인시' onchange='applyRegions(true)'>용인시 <i>1</i></label><label class='rchip'><input type='checkbox' value='경기/화성시시' onchange='applyRegions(true)'>화성시시 <i>1</i></label><label class='rchip'><input type='checkbox' value='경기/-' onchange='applyRegions(true)'>(시 미정) <i>1</i></label></div></div><div class='rrow'><span class='rsido'>대전</span><div class='rchips'><label class='rchip'><input type='checkbox' value='대전/대덕구' onchange='applyRegions(true)'>대덕구 <i>1</i></label><label class='rchip'><input type='checkbox' value='대전/동구' onchange='applyRegions(true)'>동구 <i>1</i></label><label class='rchip'><input type='checkbox' value='대전/중구' onchange='applyRegions(true)'>중구 <i>1</i></label><label class='rchip'><input type='checkbox' value='대전/-' onchange='applyRegions(true)'>(구 미정) <i>2</i></label></div></div><div class='rsum' id='rsum'></div></div><script>
+var NEAR = ["\uacbd\uae30/\ub0a8\uc591\uc8fc\uc2dc", "\uc11c\uc6b8/\uac15\ubd81\uad6c"];
 function boxes(){ return [].slice.call(document.querySelectorAll('.regionbox input[type=checkbox]')); }
 function pick(what){
   boxes().forEach(function(b){
@@ -182,23 +182,137 @@ if (document.readyState === 'loading') {
 }
 </script>
 <div class='hklegend'><b>고용형태</b> &nbsp;<span class='hk hk-reg'>정규직</span><span class='hk hk-muki'>무기직</span>정년까지 일하는 무기계약·공무직 &nbsp;<span class='hk hk-temp'>계약직</span>기간제 등 기간이 정해진 자리 &nbsp;<span class='hk hk-sub'>대체인력</span>육아휴직 등 빈자리를 그 기간만 채움 &nbsp;<span class='hk hk-exp'>체험형 인턴</span><span class='hk hk-intern'>채용형 인턴</span><br>이름표가 여러 개면 한 공고에서 여러 형태를 같이 뽑는 것입니다. 어느 자리가 어떤 형태인지는 원문 공고에서 확인하세요.</div>
-<h3 id='sumhead' data-total='1'>한눈에 보기 — 전체 1건</h3>
+<h3 id='sumhead' data-total='13'>한눈에 보기 — 전체 13건</h3>
 <p class='hint'>줄을 누르면 아래 상세 내용으로 바로 갑니다.</p>
 <table class='sum'><tr><th>#</th><th>기관</th><th>제목</th><th>근무지</th><th>자격</th><th>고용형태</th><th>마감</th><th>상태</th></tr>
-<tr data-dl='2026-12-22' data-rk='서울/-'><td>1</td><td><a href='#c1'>한국법무보호복지공단</a></td><td>2026년 한국법무보호복지공단 서울북부지부 심리상담직(육아휴직대체직) 경력경쟁 채용시험 공고<span class='newtag'>NEW</span><div class='hkm'><span class='hk hk-temp'>계약직</span><span class='hk hk-sub'>대체인력</span></div></td><td><span class='zone z2'>서울</span> 서울</td><td>○</td><td><span class='hk hk-temp'>계약직</span><span class='hk hk-sub'>대체인력</span></td><td>2026-12-22</td><td class='st'>D-15</td></tr>
+<tr class='urgent' data-dl='2026-12-11' data-rk='경기/남양주시'><td>1</td><td><a href='#c1'>청소년센터두드림지역아동센터</a></td><td>[끌어올림] 청소년센터 두드림지역아동센터 돌봄교사 모집<span class='newtag'>NEW</span><div class='hkm'><span class='hk hk-temp'>계약직</span></div></td><td><span class='zone z1'>가까움</span> 경기도 남양주시</td><td></td><td><span class='hk hk-temp'>계약직</span></td><td>2026-12-11</td><td class='st'>D-4</td></tr>
+<tr data-dl='2026-12-20' data-rk='서울/강북구'><td>2</td><td><a href='#c2'>시립강북일시청소년쉼터</a></td><td>2026년 시립강북일시청소년쉼터 5차 직원 채용(계약직 팀원, 주말야간생활지도사) 공고<span class='newtag'>NEW</span><div class='hkm'><span class='hk hk-temp'>계약직</span></div></td><td><span class='zone z1'>가까움</span> 서울특별시 강북구</td><td></td><td><span class='hk hk-temp'>계약직</span></td><td>2026-12-20</td><td class='st'>D-13</td></tr>
+<tr class='urgent' data-dl='2026-12-10' data-rk='서울/구로구 서울/신도림놀구'><td>3</td><td><a href='#c3'>청소년입장지대 신도림놀구로</a></td><td>[기간연장] 2026년 청소년입장지대 신도림놀구로 직원채용(운영지원·청소년사업담당)공고<span class='newtag'>NEW</span><div class='hkm'><span class='hk hk-temp'>계약직</span></div></td><td><span class='zone z2'>서울</span> 서울특별시 구로구</td><td></td><td><span class='hk hk-temp'>계약직</span></td><td>2026-12-10</td><td class='st'>D-3</td></tr>
+<tr class='urgent' data-dl='2026-12-08' data-rk='경기/용인시'><td>4</td><td><a href='#c4'>용인남자단기청소년쉼터(푸른꿈)</a></td><td>용인남자단기청소년쉼터(푸른꿈) 시설장 모집 공고<span class='newtag'>NEW</span><div class='hkm'><span class='hk hk-reg'>정규직</span></div></td><td><span class='zone z3'>경기</span> 경기도 용인시 수지구</td><td></td><td><span class='hk hk-reg'>정규직</span></td><td>2026-12-08</td><td class='st'>D-1</td></tr>
+<tr class='urgent' data-dl='2026-12-14' data-rk='경기/화성시'><td>5</td><td><a href='#c5'>화성시 시립 남양아동청소년센터</a></td><td>2027년 화성시시립남양아동청소년센터 강사(수학, 영어, 컴퓨터)모집 공고<span class='newtag'>NEW</span><div class='hkm'></div></td><td><span class='zone z3'>경기</span> 경기도</td><td></td><td></td><td>2026-12-14</td><td class='st'>D-7</td></tr>
+<tr class='urgent' data-dl='2026-12-14' data-rk='경기/화성시 경기/화성시시'><td>6</td><td><a href='#c6'>화성시시립남양아동청소년센터</a></td><td>2027년 화성시시립남양아동청소년센터 강사(수학, 영어, 컴퓨터) 모집 공고<span class='newtag'>NEW</span><div class='hkm'><span class='hk hk-temp'>계약직</span></div></td><td><span class='zone z3'>경기</span> 경기도 화성시</td><td></td><td><span class='hk hk-temp'>계약직</span></td><td>2026-12-14</td><td class='st'>D-7</td></tr>
+<tr class='urgent' data-dl='2026-12-14' data-rk='경기/-'><td>7</td><td><a href='#c7'>화성푸른솔쉼터</a></td><td>학대피해아동쉼터 화성푸른솔쉼터(남아) 임상심리치료전문인력 채용공고<span class='newtag'>NEW</span><div class='hkm'></div></td><td><span class='zone z3'>경기</span> 경기도</td><td></td><td></td><td>2026-12-14</td><td class='st'>D-7</td></tr>
+<tr data-dl='2026-12-23' data-rk='경기/화성시'><td>8</td><td><a href='#c8'>학대피해아동쉼터 화성푸른솔쉼터(남아)</a></td><td>학대피해아동쉼터 화성푸른솔쉼터(남아) 임상심리치료전문인력 채용공고<span class='newtag'>NEW</span><div class='hkm'><span class='hk hk-temp'>계약직</span></div></td><td><span class='zone z3'>경기</span> 경기도 화성시</td><td></td><td><span class='hk hk-temp'>계약직</span></td><td>2026-12-23</td><td class='st'>D-16</td></tr>
+<tr data-dl='2026-12-17' data-rk='대전/대덕구'><td>9</td><td><a href='#c9'>대전가톨릭가정.성폭력통합상담소</a></td><td>대전가톨릭가정.성폭력통합상담소 직원채용공고<span class='newtag'>NEW</span><div class='hkm'><span class='hk hk-reg'>정규직</span></div></td><td><span class='zone z4'>대전</span> 대전광역시 대덕구</td><td></td><td><span class='hk hk-reg'>정규직</span></td><td>2026-12-17</td><td class='st'>D-10</td></tr>
+<tr data-dl='2026-12-17' data-rk='대전/-'><td>10</td><td><a href='#c10'>대전가톨릭가정·성폭력통합상담소</a></td><td>2027년 1차 대전가톨릭가정 성폭력통합상담소 직원 채용 구인공고<span class='newtag'>NEW</span><div class='hkm'></div></td><td><span class='zone z4'>대전</span> 대전광역시</td><td></td><td></td><td>2026-12-17</td><td class='st'>D-10</td></tr>
+<tr data-dl='2026-12-18' data-rk='대전/동구'><td>11</td><td><a href='#c11'>대전동구청소년상담복지센터</a></td><td>대전동구청소년상담복지센터 직원(팀원) 채용 공고<span class='newtag'>NEW</span><div class='hkm'><span class='hk hk-reg'>정규직</span></div></td><td><span class='zone z4'>대전</span> 대전광역시 동구</td><td>○</td><td><span class='hk hk-reg'>정규직</span></td><td>2026-12-18</td><td class='st'>D-11</td></tr>
+<tr data-dl='2026-12-21' data-rk='대전/-'><td>12</td><td><a href='#c12'>대전광역시립장애인종합복지관</a></td><td>사회복지사 또는 재활상담사(육아휴직대체) 구인<span class='newtag'>NEW</span><div class='hkm'><span class='hk hk-sub'>대체인력</span></div></td><td><span class='zone z4'>대전</span> 대전광역시</td><td></td><td><span class='hk hk-sub'>대체인력</span></td><td>2026-12-21</td><td class='st'>D-14</td></tr>
+<tr data-dl='2026-12-21' data-rk='대전/중구'><td>13</td><td><a href='#c13'>사계절청소년회복지원시설(여.대전)</a></td><td>보호상담원(팀장) 모집<span class='newtag'>NEW</span><div class='hkm'><span class='hk hk-reg'>정규직</span></div></td><td><span class='zone z4'>대전</span> 대전광역시 중구</td><td></td><td><span class='hk hk-reg'>정규직</span></td><td>2026-12-21</td><td class='st'>D-14</td></tr>
 </table>
 <h3>상세</h3>
-<div class='card' id='c1' data-dl='2026-12-22' data-rk='서울/-'><h2>1. 한국법무보호복지공단 — 2026년 한국법무보호복지공단 서울북부지부 심리상담직(육아휴직대체직) 경력경쟁 채용시험 공고<span class='newtag'>NEW</span></h2><span class='src'>잡알리오(공공기관)</span><span class='hk hk-temp'>계약직</span><span class='hk hk-sub'>대체인력</span><span class='tag'>상담</span><span class='tag'>복지</span><span class='tag lic'>전문상담 · 상담심리사 · 임상심리사</span> <span class='d'>D-15</span><table>
-<tr><td class='k'>근무지</td><td><span class='zone z2'>서울</span> 서울</td></tr>
-<tr><td class='k'>고용형태</td><td>비정규직</td></tr>
-<tr><td class='k'>학력</td><td>학력무관</td></tr>
+<div class='card' id='c1' data-dl='2026-12-11' data-rk='경기/남양주시'><h2>1. 청소년센터두드림지역아동센터 — [끌어올림] 청소년센터 두드림지역아동센터 돌봄교사 모집<span class='newtag'>NEW</span></h2><span class='src'>복지넷</span><span class='hk hk-temp'>계약직</span><span class='tag'>청소년</span><span class='tag'>복지</span><span class='tag'>교육</span> <span class='d'>D-4</span><table>
+<tr><td class='k'>근무지</td><td><span class='zone z1'>가까움</span> 경기도 남양주시</td></tr>
+<tr><td class='k'>고용형태</td><td>계약직</td></tr>
+<tr><td class='k'>경력</td><td>신입</td></tr>
+<tr><td class='k'>인원</td><td>1</td></tr>
+<tr><td class='k'>접수시작</td><td>2026-11-19</td></tr>
+<tr><td class='k'>접수마감</td><td>2026-12-11</td></tr>
+<tr><td class='k'>지원</td><td><a href='https://www.bokji.net/job/off/01_01.bokji?ID=1080949' target='_blank' rel='noopener'>https://www.bokji.net/job/off/01_01.bokji?ID=1080949</a></td></tr>
+</table></div>
+<div class='card' id='c2' data-dl='2026-12-20' data-rk='서울/강북구'><h2>2. 시립강북일시청소년쉼터 — 2026년 시립강북일시청소년쉼터 5차 직원 채용(계약직 팀원, 주말야간생활지도사) 공고<span class='newtag'>NEW</span></h2><span class='src'>복지넷</span><span class='hk hk-temp'>계약직</span><span class='tag'>청소년</span> <span class='d'>D-13</span><table>
+<tr><td class='k'>근무지</td><td><span class='zone z1'>가까움</span> 서울특별시 강북구</td></tr>
+<tr><td class='k'>고용형태</td><td>계약직</td></tr>
+<tr><td class='k'>경력</td><td>신입</td></tr>
+<tr><td class='k'>인원</td><td>3</td></tr>
+<tr><td class='k'>접수시작</td><td>2026-12-04</td></tr>
+<tr><td class='k'>접수마감</td><td>2026-12-20</td></tr>
+<tr><td class='k'>지원</td><td><a href='https://www.bokji.net/job/off/01_01.bokji?ID=1086717' target='_blank' rel='noopener'>https://www.bokji.net/job/off/01_01.bokji?ID=1086717</a></td></tr>
+</table></div>
+<div class='card' id='c3' data-dl='2026-12-10' data-rk='서울/구로구 서울/신도림놀구'><h2>3. 청소년입장지대 신도림놀구로 — [기간연장] 2026년 청소년입장지대 신도림놀구로 직원채용(운영지원·청소년사업담당)공고<span class='newtag'>NEW</span></h2><span class='src'>복지넷</span><span class='hk hk-temp'>계약직</span><span class='tag'>청소년</span><span class='tag'>행정</span> <span class='d'>D-3</span><table>
+<tr><td class='k'>근무지</td><td><span class='zone z2'>서울</span> 서울특별시 구로구</td></tr>
+<tr><td class='k'>고용형태</td><td>계약직</td></tr>
+<tr><td class='k'>경력</td><td>무관</td></tr>
+<tr><td class='k'>인원</td><td>2</td></tr>
+<tr><td class='k'>접수시작</td><td>2026-11-18</td></tr>
+<tr><td class='k'>접수마감</td><td>2026-12-10</td></tr>
+<tr><td class='k'>지원</td><td><a href='https://www.bokji.net/job/off/01_01.bokji?ID=1086422' target='_blank' rel='noopener'>https://www.bokji.net/job/off/01_01.bokji?ID=1086422</a></td></tr>
+</table></div>
+<div class='card' id='c4' data-dl='2026-12-08' data-rk='경기/용인시'><h2>4. 용인남자단기청소년쉼터(푸른꿈) — 용인남자단기청소년쉼터(푸른꿈) 시설장 모집 공고<span class='newtag'>NEW</span></h2><span class='src'>복지넷</span><span class='hk hk-reg'>정규직</span><span class='tag'>청소년</span> <span class='d'>D-1</span><table>
+<tr><td class='k'>근무지</td><td><span class='zone z3'>경기</span> 경기도 용인시 수지구</td></tr>
+<tr><td class='k'>고용형태</td><td>정규직</td></tr>
+<tr><td class='k'>경력</td><td>경력3~4년</td></tr>
+<tr><td class='k'>인원</td><td>1</td></tr>
+<tr><td class='k'>접수시작</td><td>2026-11-24</td></tr>
+<tr><td class='k'>접수마감</td><td>2026-12-08</td></tr>
+<tr><td class='k'>지원</td><td><a href='https://www.bokji.net/job/off/01_01.bokji?ID=1082040' target='_blank' rel='noopener'>https://www.bokji.net/job/off/01_01.bokji?ID=1082040</a></td></tr>
+</table></div>
+<div class='card' id='c5' data-dl='2026-12-14' data-rk='경기/화성시'><h2>5. 화성시 시립 남양아동청소년센터 — 2027년 화성시시립남양아동청소년센터 강사(수학, 영어, 컴퓨터)모집 공고<span class='newtag'>NEW</span></h2><span class='src'>복지넷</span><span class='tag'>청소년</span><span class='tag'>교육</span> <span class='d'>D-7</span><table>
+<tr><td class='k'>근무지</td><td><span class='zone z3'>경기</span> 경기도</td></tr>
+<tr><td class='k'>경력</td><td>경력1~2년</td></tr>
+<tr><td class='k'>인원</td><td>3</td></tr>
+<tr><td class='k'>접수시작</td><td>2026-12-01</td></tr>
+<tr><td class='k'>접수마감</td><td>2026-12-14</td></tr>
+<tr><td class='k'>지원</td><td><a href='https://www.bokji.net/job/off/01_01.bokji?ID=1083831' target='_blank' rel='noopener'>https://www.bokji.net/job/off/01_01.bokji?ID=1083831</a></td></tr>
+</table></div>
+<div class='card' id='c6' data-dl='2026-12-14' data-rk='경기/화성시 경기/화성시시'><h2>6. 화성시시립남양아동청소년센터 — 2027년 화성시시립남양아동청소년센터 강사(수학, 영어, 컴퓨터) 모집 공고<span class='newtag'>NEW</span></h2><span class='src'>복지넷</span><span class='hk hk-temp'>계약직</span><span class='tag'>청소년</span><span class='tag'>교육</span> <span class='d'>D-7</span><table>
+<tr><td class='k'>근무지</td><td><span class='zone z3'>경기</span> 경기도 화성시</td></tr>
+<tr><td class='k'>고용형태</td><td>계약직</td></tr>
+<tr><td class='k'>경력</td><td>경력1~2년</td></tr>
+<tr><td class='k'>인원</td><td>3</td></tr>
+<tr><td class='k'>접수시작</td><td>2026-12-01</td></tr>
+<tr><td class='k'>접수마감</td><td>2026-12-14</td></tr>
+<tr><td class='k'>지원</td><td><a href='https://www.bokji.net/job/off/01_01.bokji?ID=1083853' target='_blank' rel='noopener'>https://www.bokji.net/job/off/01_01.bokji?ID=1083853</a></td></tr>
+</table></div>
+<div class='card' id='c7' data-dl='2026-12-14' data-rk='경기/-'><h2>7. 화성푸른솔쉼터 — 학대피해아동쉼터 화성푸른솔쉼터(남아) 임상심리치료전문인력 채용공고<span class='newtag'>NEW</span></h2><span class='src'>복지넷</span><span class='tag'>상담</span><span class='tag'>청소년</span> <span class='d'>D-7</span><table>
+<tr><td class='k'>근무지</td><td><span class='zone z3'>경기</span> 경기도</td></tr>
+<tr><td class='k'>경력</td><td>무관</td></tr>
+<tr><td class='k'>인원</td><td>1</td></tr>
+<tr><td class='k'>접수시작</td><td>2026-12-03</td></tr>
+<tr><td class='k'>접수마감</td><td>2026-12-14</td></tr>
+<tr><td class='k'>지원</td><td><a href='https://www.bokji.net/job/off/01_01.bokji?ID=1086280' target='_blank' rel='noopener'>https://www.bokji.net/job/off/01_01.bokji?ID=1086280</a></td></tr>
+</table></div>
+<div class='card' id='c8' data-dl='2026-12-23' data-rk='경기/화성시'><h2>8. 학대피해아동쉼터 화성푸른솔쉼터(남아) — 학대피해아동쉼터 화성푸른솔쉼터(남아) 임상심리치료전문인력 채용공고<span class='newtag'>NEW</span></h2><span class='src'>복지넷</span><span class='hk hk-temp'>계약직</span><span class='tag'>상담</span><span class='tag'>청소년</span> <span class='d'>D-16</span><table>
+<tr><td class='k'>근무지</td><td><span class='zone z3'>경기</span> 경기도 화성시</td></tr>
+<tr><td class='k'>고용형태</td><td>계약직</td></tr>
+<tr><td class='k'>경력</td><td>무관</td></tr>
+<tr><td class='k'>인원</td><td>1</td></tr>
+<tr><td class='k'>접수시작</td><td>2026-12-03</td></tr>
+<tr><td class='k'>접수마감</td><td>2026-12-23</td></tr>
+<tr><td class='k'>지원</td><td><a href='https://www.bokji.net/job/off/01_01.bokji?ID=1086292' target='_blank' rel='noopener'>https://www.bokji.net/job/off/01_01.bokji?ID=1086292</a></td></tr>
+</table></div>
+<div class='card' id='c9' data-dl='2026-12-17' data-rk='대전/대덕구'><h2>9. 대전가톨릭가정.성폭력통합상담소 — 대전가톨릭가정.성폭력통합상담소 직원채용공고<span class='newtag'>NEW</span></h2><span class='src'>복지넷</span><span class='hk hk-reg'>정규직</span><span class='tag'>상담</span> <span class='d'>D-10</span><table>
+<tr><td class='k'>근무지</td><td><span class='zone z4'>대전</span> 대전광역시 대덕구</td></tr>
+<tr><td class='k'>고용형태</td><td>정규직</td></tr>
+<tr><td class='k'>경력</td><td>신입</td></tr>
+<tr><td class='k'>인원</td><td>1</td></tr>
+<tr><td class='k'>접수시작</td><td>2026-12-03</td></tr>
+<tr><td class='k'>접수마감</td><td>2026-12-17</td></tr>
+<tr><td class='k'>지원</td><td><a href='https://www.bokji.net/job/off/01_01.bokji?ID=1086790' target='_blank' rel='noopener'>https://www.bokji.net/job/off/01_01.bokji?ID=1086790</a></td></tr>
+</table></div>
+<div class='card' id='c10' data-dl='2026-12-17' data-rk='대전/-'><h2>10. 대전가톨릭가정·성폭력통합상담소 — 2027년 1차 대전가톨릭가정 성폭력통합상담소 직원 채용 구인공고<span class='newtag'>NEW</span></h2><span class='src'>복지넷</span><span class='tag'>상담</span> <span class='d'>D-10</span><table>
+<tr><td class='k'>근무지</td><td><span class='zone z4'>대전</span> 대전광역시</td></tr>
+<tr><td class='k'>경력</td><td>신입</td></tr>
+<tr><td class='k'>인원</td><td>1</td></tr>
+<tr><td class='k'>접수시작</td><td>2026-12-03</td></tr>
+<tr><td class='k'>접수마감</td><td>2026-12-17</td></tr>
+<tr><td class='k'>지원</td><td><a href='https://www.bokji.net/job/off/01_01.bokji?ID=1085959' target='_blank' rel='noopener'>https://www.bokji.net/job/off/01_01.bokji?ID=1085959</a></td></tr>
+</table></div>
+<div class='card' id='c11' data-dl='2026-12-18' data-rk='대전/동구'><h2>11. 대전동구청소년상담복지센터 — 대전동구청소년상담복지센터 직원(팀원) 채용 공고<span class='newtag'>NEW</span></h2><span class='src'>복지넷</span><span class='hk hk-reg'>정규직</span><span class='tag'>상담</span><span class='tag'>청소년</span><span class='tag'>복지</span><span class='tag lic'>청소년상담복지</span> <span class='d'>D-11</span><table>
+<tr><td class='k'>근무지</td><td><span class='zone z4'>대전</span> 대전광역시 동구</td></tr>
+<tr><td class='k'>고용형태</td><td>정규직</td></tr>
+<tr><td class='k'>경력</td><td>무관</td></tr>
+<tr><td class='k'>인원</td><td>1</td></tr>
+<tr><td class='k'>접수시작</td><td>2026-12-04</td></tr>
+<tr><td class='k'>접수마감</td><td>2026-12-18</td></tr>
+<tr><td class='k'>지원</td><td><a href='https://www.bokji.net/job/off/01_01.bokji?ID=1086345' target='_blank' rel='noopener'>https://www.bokji.net/job/off/01_01.bokji?ID=1086345</a></td></tr>
+</table></div>
+<div class='card' id='c12' data-dl='2026-12-21' data-rk='대전/-'><h2>12. 대전광역시립장애인종합복지관 — 사회복지사 또는 재활상담사(육아휴직대체) 구인<span class='newtag'>NEW</span></h2><span class='src'>복지넷</span><span class='hk hk-sub'>대체인력</span><span class='tag'>상담</span><span class='tag'>복지</span> <span class='d'>D-14</span><table>
+<tr><td class='k'>근무지</td><td><span class='zone z4'>대전</span> 대전광역시</td></tr>
+<tr><td class='k'>경력</td><td>경력1~2년</td></tr>
+<tr><td class='k'>인원</td><td>1</td></tr>
+<tr><td class='k'>접수시작</td><td>2026-12-04</td></tr>
+<tr><td class='k'>접수마감</td><td>2026-12-21</td></tr>
+<tr><td class='k'>비고</td><td class='d'>대체인력(육아휴직 등) 채용</td></tr>
+<tr><td class='k'>지원</td><td><a href='https://www.bokji.net/job/off/01_01.bokji?ID=1086750' target='_blank' rel='noopener'>https://www.bokji.net/job/off/01_01.bokji?ID=1086750</a></td></tr>
+</table></div>
+<div class='card' id='c13' data-dl='2026-12-21' data-rk='대전/중구'><h2>13. 사계절청소년회복지원시설(여.대전) — 보호상담원(팀장) 모집<span class='newtag'>NEW</span></h2><span class='src'>복지넷</span><span class='hk hk-reg'>정규직</span><span class='tag'>상담</span><span class='tag'>청소년</span><span class='tag'>복지</span> <span class='d'>D-14</span><table>
+<tr><td class='k'>근무지</td><td><span class='zone z4'>대전</span> 대전광역시 중구</td></tr>
+<tr><td class='k'>고용형태</td><td>정규직</td></tr>
+<tr><td class='k'>경력</td><td>경력5~9년</td></tr>
 <tr><td class='k'>인원</td><td>1</td></tr>
 <tr><td class='k'>접수시작</td><td>2026-12-07</td></tr>
-<tr><td class='k'>접수마감</td><td>2026-12-22</td></tr>
-<tr><td class='k'>비고</td><td class='d'>대체인력(육아휴직 등) 채용</td></tr>
-<tr><td class='k'>자격요건</td><td>- 응시연령: 원서접수 마감일 기준 만 18세 이상 및 만 60세 이하(공단 정년) - 남성의 경우 「병역법」에 따라 병역의무 불이행 사실이 없는 자 - 성별 ? 학력 ? 거주지 제한 없음 - 공단 규정에 따라 생활관 비상대기 및 비상출동이 가능한 자 - 공단 인사규정 등에 의한 임용결격사유에 해당되지 않는 자 【별첨2】 임용 결격사유 참조 - 임용예정일에 근무가 가능한 자 - 다음 중 1개 이상 자격증 소지자(원서접수 마감일 기준) ① 정신건강임상심리사 2급 이상 ② 상담심리사 2급 이상 (※ 한국상담심리학회) ③ 임상심리사 2급 이상 ④ 전문상담사 2급 이상 (※ 한국상담학회)</td></tr>
-<tr><td class='k'>우대</td><td>가. 장애인 : 서류전형 만점의 5% - 「장애인 고용촉진 및 직업재활법 시행령」에 의한 장애인 나. 공단 체험형 청년인턴 : 서류전형 만점의 1% ~ 2% - 우리 공단 체험형 청년인턴으로 6개월 이상 근무하여 수료한 경우 수료일로부터 2년 이내 서류전형 만점의 2%(공고문 참고) 다. 가산특전 적용 유의사항 - 가산특전은 서류전형 점수에만 적용 - 장애인 가산특전은 타 가산특전과 중복 적용 가능 - 응시자의 서류전형 점수가 만점의 40% 미만일 경우 적용 제외 - 세부 참조 사항은 공고문 참조 장애인, 한국법무보호복지공단 체험형 청년인턴 수료자</td></tr>
-<tr><td class='k'>지원</td><td><a href='https://recruit.incruit.com/koreha' target='_blank' rel='noopener'>https://recruit.incruit.com/koreha</a></td></tr>
+<tr><td class='k'>접수마감</td><td>2026-12-21</td></tr>
+<tr><td class='k'>지원</td><td><a href='https://www.bokji.net/job/off/01_01.bokji?ID=1087050' target='_blank' rel='noopener'>https://www.bokji.net/job/off/01_01.bokji?ID=1087050</a></td></tr>
 </table></div>
 <script>
 function share(){
